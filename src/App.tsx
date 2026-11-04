@@ -5,7 +5,6 @@ import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
 import { Team } from './pages/Team'
 import { QuestionBanks } from './pages/QuestionBanks'
-import { Join } from './pages/Join'
 import { useHashRoute } from './hooks/useHashRoute'
 import { EASE } from './lib/motion'
 
@@ -17,7 +16,6 @@ export default function App() {
       '/': 'Spectrum SPC | From Binary to Beyond',
       '/team': 'Team Members | Spectrum SPC',
       '/questions': 'Question Banks | Spectrum SPC',
-      '/join': 'Join Spectrum | Spectrum SPC',
     }
     document.title = titles[route]
   }, [route])
@@ -62,8 +60,6 @@ export default function App() {
               <Team navigate={navigate} onGoals={onGoals} />
             ) : route === '/questions' ? (
               <QuestionBanks navigate={navigate} />
-            ) : route === '/join' ? (
-              <Join navigate={navigate} />
             ) : (
               <Home navigate={navigate} onGoals={onGoals} />
             )}

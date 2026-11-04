@@ -22,6 +22,7 @@ import { SpectrumWave } from '../components/SpectrumWave'
 import { GoalGlyph } from '../components/GoalGlyph'
 import { Reveal } from '../components/Reveal'
 import { getInitials } from '../lib/arabic'
+import { JOIN_FORM_URL } from '../lib/links'
 import { EASE, VIEWPORT } from '../lib/motion'
 import type { Route } from '../hooks/useHashRoute'
 
@@ -97,14 +98,15 @@ export function Home({ navigate, onGoals }: HomeProps) {
               </motion.h1>
 
               <motion.div variants={heroItem} className="mt-8 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => navigate('/join')}
+                <a
+                  href={JOIN_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-primary group"
                 >
                   {hero.primaryCta}
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </button>
+                </a>
                 <button type="button" onClick={onGoals} className="btn-secondary group">
                   {hero.secondaryCta}
                   <ArrowRight className="h-4 w-4 text-caramel-dark transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -265,14 +267,15 @@ export function Home({ navigate, onGoals }: HomeProps) {
                   <p className="mt-4 max-w-xl text-[15px] leading-8 text-ink/65">
                     {cta.description}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/join')}
+                  <a
+                    href={JOIN_FORM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="btn-primary group mt-8"
                   >
                     {cta.button}
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </button>
+                  </a>
                 </div>
                 <div className="hidden justify-center lg:flex">
                   <button

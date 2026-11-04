@@ -3,7 +3,7 @@ import { SpectrumLogo } from './SpectrumLogo'
 import { SpectrumArcs } from './SpectrumArcs'
 import { useContent } from '../context/ContentContext'
 import type { Route } from '../hooks/useHashRoute'
-import { INSTAGRAM_URL } from '../lib/links'
+import { INSTAGRAM_URL, JOIN_FORM_URL } from '../lib/links'
 
 interface FooterProps {
   navigate: (route: Route) => void
@@ -45,14 +45,15 @@ export function Footer({ navigate, onGoals }: FooterProps) {
               >
                 <Instagram className="h-4 w-4" strokeWidth={1.7} />
               </a>
-              <button
-                type="button"
-                onClick={() => navigate('/join')}
+              <a
+                href={JOIN_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 rounded-full border border-cream/15 px-4 py-2.5 text-[11px] font-semibold text-cream/70 transition hover:border-cream/35 hover:bg-cream/5 hover:text-cream"
               >
                 Join Spectrum
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-              </button>
+              </a>
             </div>
             <p
               className="mt-5 text-left font-latin text-[10px] uppercase tracking-[0.3em] text-caramel-light/75"
@@ -70,7 +71,6 @@ export function Footer({ navigate, onGoals }: FooterProps) {
                 { label: 'Our Goals', action: onGoals },
                 { label: 'Team Members', action: () => navigate('/team') },
                 { label: 'Question Banks', action: () => navigate('/questions') },
-                { label: 'Join Spectrum', action: () => navigate('/join') },
               ].map((link) => (
                 <li key={link.label}>
                   <button
@@ -83,6 +83,17 @@ export function Footer({ navigate, onGoals }: FooterProps) {
                   </button>
                 </li>
               ))}
+              <li>
+                <a
+                  href={JOIN_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 text-sm text-cream/65 transition hover:text-cream"
+                >
+                  <span>Join Spectrum</span>
+                  <ArrowRight className="h-3.5 w-3.5 opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100" />
+                </a>
+              </li>
             </ul>
           </div>
 

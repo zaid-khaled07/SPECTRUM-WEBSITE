@@ -5,7 +5,8 @@ import { SpectrumArcs } from './SpectrumArcs'
 import { useContent } from '../context/ContentContext'
 import type { Route } from '../hooks/useHashRoute'
 import { EASE } from '../lib/motion'
-import { INSTAGRAM_URL } from '../lib/links'
+import { INSTAGRAM_URL, JOIN_FORM_URL } from '../lib/links'
+import logoUrl from '../assets/logo.jpg'
 
 interface HeaderProps {
   route: Route
@@ -17,7 +18,7 @@ export function HeaderBrand({ light = false }: { light?: boolean }) {
   return (
     <span className="flex items-center gap-3">
       <img
-        src="./logo.jpg"
+        src={logoUrl}
         alt="Spectrum SPC logo"
         className={`h-12 w-12 rounded-2xl object-cover shadow-card sm:h-[52px] sm:w-[52px] ${
           light ? 'ring-1 ring-cream/25' : 'ring-1 ring-espresso/15'
@@ -140,14 +141,15 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => navigate('/join')}
+            <a
+              href={JOIN_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary group hidden !px-5 !py-2.5 !text-[13px] sm:inline-flex"
             >
               Join Spectrum
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </button>
+            </a>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
@@ -249,14 +251,16 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                   className="mt-10 flex flex-col gap-6"
                 >
                   <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => navigate('/join')}
+                    <a
+                      href={JOIN_FORM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMenuOpen(false)}
                       className="btn-light group"
                     >
                       Join Spectrum
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                    </button>
+                    </a>
                     <a
                       href={INSTAGRAM_URL}
                       target="_blank"
