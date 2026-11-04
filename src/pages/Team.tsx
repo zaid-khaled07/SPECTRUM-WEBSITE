@@ -9,8 +9,8 @@ import {
 import { useContent } from '../context/ContentContext'
 import { SpectrumMark } from '../components/SpectrumLogo'
 import { SpectrumArcs } from '../components/SpectrumArcs'
-import { CountUp, Reveal } from '../components/Reveal'
-import { getMajorCount, TIER_LABELS } from '../lib/content'
+import { Reveal } from '../components/Reveal'
+import { TIER_LABELS } from '../lib/content'
 import { getInitials, padNumber } from '../lib/arabic'
 import { EASE } from '../lib/motion'
 import type { Member } from '../types'
@@ -44,7 +44,6 @@ export function Team({ navigate, onGoals }: TeamProps) {
   const president = members.find((member) => member.tier === 'president')
   const vice = members.filter((member) => member.tier === 'vice')
   const leads = members.filter((member) => member.tier === 'lead')
-  const leadership = members.filter((member) => member.tier !== 'member')
   const memberNumber = (member: Member) => members.indexOf(member) + 1
 
   return (
@@ -102,21 +101,6 @@ export function Team({ navigate, onGoals }: TeamProps) {
                 <p className="mt-5 max-w-xl text-[15px] leading-8 text-cream/60">
                   {teamPage.description}
                 </p>
-
-                <div className="mt-9 flex max-w-lg items-stretch divide-x divide-cream/10 border-t border-cream/10 pt-6">
-                  {[
-                    { value: leadership.length, label: 'Leadership Team' },
-                    { value: getMajorCount(leadership), label: 'Majors' },
-                    { value: leads.length, label: 'Team Leads' },
-                  ].map((stat) => (
-                    <div key={stat.label} className="flex flex-1 flex-col gap-1 px-4 first:pl-0">
-                      <span className="font-display text-2xl font-semibold text-cream sm:text-[28px]">
-                        <CountUp value={stat.value} />
-                      </span>
-                      <span className="text-[10px] text-cream/40">{stat.label}</span>
-                    </div>
-                  ))}
-                </div>
               </motion.div>
 
               <motion.div
@@ -159,7 +143,7 @@ export function Team({ navigate, onGoals }: TeamProps) {
               <div className="mx-auto max-w-xl rounded-[2rem] border border-dashed border-espresso/20 bg-ivory/60 p-10 text-center">
                 <Users className="mx-auto h-8 w-8 text-caramel-dark" />
                 <p className="mt-4 font-display text-lg text-espresso">No members to show yet</p>
-                <p className="mt-2 text-sm text-ink/50">Members are added from the admin dashboard.</p>
+                <p className="mt-2 text-sm text-ink/50">Team information will appear here once it is available.</p>
               </div>
             </Reveal>
           ) : (
@@ -175,7 +159,6 @@ export function Team({ navigate, onGoals }: TeamProps) {
                   <Connector />
                   <GroupLabel
                     title={vice.length === 1 ? 'Vice President' : 'Vice Presidents'}
-                    count={vice.length}
                   />
                   <div className="mx-auto flex max-w-2xl flex-wrap justify-center gap-4">
                     {vice.map((member) => (
@@ -188,7 +171,7 @@ export function Team({ navigate, onGoals }: TeamProps) {
               {leads.length > 0 && (
                 <>
                   <Connector />
-                  <GroupLabel title="Team Leads" count={leads.length} />
+                  <GroupLabel title="Team Leads" />
                   <div className="flex flex-wrap justify-center gap-4">
                     {leads.map((member) => (
                       <MemberCard key={member.id} member={member} number={memberNumber(member)} />
@@ -241,15 +224,12 @@ function Connector() {
   )
 }
 
-function GroupLabel({ title, count }: { title: string; count: number }) {
+function GroupLabel({ title }: { title: string }) {
   return (
     <Reveal className="mb-8 flex items-center justify-center gap-4">
       <span className="h-px w-10 bg-espresso/15 sm:w-16" />
-      <span className="inline-flex items-center gap-2 rounded-full border border-espresso/10 bg-cream/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-ink/60">
+      <span className="inline-flex items-center rounded-full border border-espresso/10 bg-cream/80 px-4 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-ink/60">
         {title}
-        <span className="font-latin text-caramel-dark" dir="ltr">
-          / {count}
-        </span>
       </span>
       <span className="h-px w-10 bg-espresso/15 sm:w-16" />
     </Reveal>

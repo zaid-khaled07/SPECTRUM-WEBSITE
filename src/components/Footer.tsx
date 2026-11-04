@@ -1,9 +1,9 @@
-import { ArrowRight, ArrowUpRight, Instagram, LockKeyhole } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Instagram } from 'lucide-react'
 import { SpectrumLogo } from './SpectrumLogo'
 import { SpectrumArcs } from './SpectrumArcs'
 import { useContent } from '../context/ContentContext'
 import type { Route } from '../hooks/useHashRoute'
-import { INSTAGRAM_URL, JOIN_FORM_URL } from '../lib/links'
+import { INSTAGRAM_URL } from '../lib/links'
 
 interface FooterProps {
   navigate: (route: Route) => void
@@ -45,15 +45,14 @@ export function Footer({ navigate, onGoals }: FooterProps) {
               >
                 <Instagram className="h-4 w-4" strokeWidth={1.7} />
               </a>
-              <a
-                href={JOIN_FORM_URL}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() => navigate('/join')}
                 className="group inline-flex items-center gap-2 rounded-full border border-cream/15 px-4 py-2.5 text-[11px] font-semibold text-cream/70 transition hover:border-cream/35 hover:bg-cream/5 hover:text-cream"
               >
-                Join / Apply Now
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+                Join Spectrum
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </button>
             </div>
             <p
               className="mt-5 text-left font-latin text-[10px] uppercase tracking-[0.3em] text-caramel-light/75"
@@ -71,6 +70,7 @@ export function Footer({ navigate, onGoals }: FooterProps) {
                 { label: 'Our Goals', action: onGoals },
                 { label: 'Team Members', action: () => navigate('/team') },
                 { label: 'Question Banks', action: () => navigate('/questions') },
+                { label: 'Join Spectrum', action: () => navigate('/join') },
               ].map((link) => (
                 <li key={link.label}>
                   <button
@@ -92,14 +92,6 @@ export function Footer({ navigate, onGoals }: FooterProps) {
               {content.site.universityEn}
             </p>
             <p className="mt-2 text-xs text-cream/35">Jordan · A multidisciplinary student community</p>
-            <button
-              type="button"
-              onClick={() => navigate('/admin')}
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-cream/15 px-4 py-2 text-[11px] text-cream/50 transition hover:border-cream/30 hover:bg-cream/5 hover:text-cream/80"
-            >
-              <LockKeyhole className="h-3.5 w-3.5" strokeWidth={1.7} />
-              Admin Dashboard
-            </button>
           </div>
         </div>
 

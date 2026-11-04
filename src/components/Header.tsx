@@ -1,18 +1,11 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Instagram,
-  LockKeyhole,
-  Menu,
-  X,
-} from 'lucide-react'
+import { ArrowRight, Instagram, Menu, X } from 'lucide-react'
 import { SpectrumArcs } from './SpectrumArcs'
 import { useContent } from '../context/ContentContext'
 import type { Route } from '../hooks/useHashRoute'
 import { EASE } from '../lib/motion'
-import { INSTAGRAM_URL, JOIN_FORM_URL } from '../lib/links'
+import { INSTAGRAM_URL } from '../lib/links'
 
 interface HeaderProps {
   route: Route
@@ -147,15 +140,14 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href={JOIN_FORM_URL}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() => navigate('/join')}
               className="btn-primary group hidden !px-5 !py-2.5 !text-[13px] sm:inline-flex"
             >
-              Join / Apply
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
+              Join Spectrum
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </button>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
@@ -166,15 +158,6 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
             >
               <Instagram className="h-4 w-4" strokeWidth={1.7} />
             </a>
-            <button
-              type="button"
-              onClick={() => navigate('/admin')}
-              aria-label="Admin access"
-              title="Admin access"
-              className="hidden h-10 w-10 items-center justify-center rounded-full border border-espresso/15 text-ink/45 transition duration-300 hover:border-espresso/30 hover:bg-white/50 hover:text-espresso lg:inline-flex"
-            >
-              <LockKeyhole className="h-4 w-4" strokeWidth={1.7} />
-            </button>
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
@@ -266,15 +249,14 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                   className="mt-10 flex flex-col gap-6"
                 >
                   <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={JOIN_FORM_URL}
-                      target="_blank"
-                      rel="noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => navigate('/join')}
                       className="btn-light group"
                     >
-                      Join / Apply Now
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
+                      Join Spectrum
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                    </button>
                     <a
                       href={INSTAGRAM_URL}
                       target="_blank"
@@ -285,15 +267,6 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                       <Instagram className="h-5 w-5" strokeWidth={1.6} />
                     </a>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => navigate('/admin')}
-                    className="inline-flex items-center gap-2 self-start rounded-full border border-cream/15 px-4 py-2 text-xs text-cream/55 transition hover:border-cream/30 hover:text-cream"
-                  >
-                    <LockKeyhole className="h-3.5 w-3.5" strokeWidth={1.7} />
-                    Admin access
-                  </button>
 
                   <div className="flex items-center justify-between gap-4 border-t border-cream/10 pt-5">
                     <p className="font-latin text-xs leading-6 text-cream/45" dir="ltr">

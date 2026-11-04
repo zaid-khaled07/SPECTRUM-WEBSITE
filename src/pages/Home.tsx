@@ -10,7 +10,6 @@ import {
 import {
   ArrowRight,
   ArrowUpLeft,
-  ArrowUpRight,
   Fingerprint,
   Layers,
   Lightbulb,
@@ -21,10 +20,8 @@ import { SpectrumMark } from '../components/SpectrumLogo'
 import { SpectrumArcs } from '../components/SpectrumArcs'
 import { SpectrumWave } from '../components/SpectrumWave'
 import { GoalGlyph } from '../components/GoalGlyph'
-import { CountUp, Reveal } from '../components/Reveal'
-import { getMajorCount } from '../lib/content'
+import { Reveal } from '../components/Reveal'
 import { getInitials } from '../lib/arabic'
-import { JOIN_FORM_URL } from '../lib/links'
 import { EASE, VIEWPORT } from '../lib/motion'
 import type { Route } from '../hooks/useHashRoute'
 
@@ -46,8 +43,6 @@ const heroItem = {
 export function Home({ navigate, onGoals }: HomeProps) {
   const { content } = useContent()
   const { hero, goals, goalsSection, members, cta } = content
-  const memberCount = members.length
-  const majorCount = getMajorCount(members)
   const president = members.find((member) => member.tier === 'president')
 
   useEffect(() => {
@@ -102,37 +97,18 @@ export function Home({ navigate, onGoals }: HomeProps) {
               </motion.h1>
 
               <motion.div variants={heroItem} className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href={JOIN_FORM_URL}
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  type="button"
+                  onClick={() => navigate('/join')}
                   className="btn-primary group"
                 >
                   {hero.primaryCta}
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </button>
                 <button type="button" onClick={onGoals} className="btn-secondary group">
                   {hero.secondaryCta}
                   <ArrowRight className="h-4 w-4 text-caramel-dark transition-transform duration-300 group-hover:translate-x-0.5" />
                 </button>
-              </motion.div>
-
-              <motion.div
-                variants={heroItem}
-                className="mt-9 flex max-w-md items-stretch divide-x divide-espresso/10 rounded-2xl border border-espresso/10 bg-white/40 px-2 py-4 backdrop-blur-sm"
-              >
-                {[
-                  { value: memberCount, label: 'Team Members' },
-                  { value: goals.length, label: 'Clear Goals' },
-                  { value: majorCount, label: 'Majors' },
-                ].map((stat) => (
-                  <div key={stat.label} className="flex flex-1 flex-col items-center gap-1 px-2">
-                    <span className="font-display text-2xl font-semibold text-espresso">
-                      <CountUp value={stat.value} />
-                    </span>
-                    <span className="text-[10px] text-ink/45">{stat.label}</span>
-                  </div>
-                ))}
               </motion.div>
             </motion.div>
 
@@ -289,15 +265,14 @@ export function Home({ navigate, onGoals }: HomeProps) {
                   <p className="mt-4 max-w-xl text-[15px] leading-8 text-ink/65">
                     {cta.description}
                   </p>
-                  <a
-                    href={JOIN_FORM_URL}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => navigate('/join')}
                     className="btn-primary group mt-8"
                   >
                     {cta.button}
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </button>
                 </div>
                 <div className="hidden justify-center lg:flex">
                   <button

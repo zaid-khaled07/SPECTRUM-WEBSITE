@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { animate } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { EASE, VIEWPORT } from '../lib/motion'
 
 interface RevealProps {
@@ -24,38 +22,5 @@ export function Reveal({ children, className, delay = 0, y = 28 }: RevealProps) 
     >
       {children}
     </motion.div>
-  )
-}
-
-export function CountUp({
-  value,
-  className,
-}: {
-  value: number
-  className?: string
-}) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-30px' })
-  const reduced = useReducedMotion()
-  const [display, setDisplay] = useState(reduced ? value : 0)
-
-  useEffect(() => {
-    if (!inView) return
-    if (reduced) {
-      setDisplay(value)
-      return
-    }
-    const controls = animate(0, value, {
-      duration: 1.3,
-      ease: EASE,
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
-    })
-    return () => controls.stop()
-  }, [inView, value, reduced])
-
-  return (
-    <span ref={ref} className={className}>
-      {display}
-    </span>
   )
 }
