@@ -72,11 +72,11 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
                   Question Banks
                   <span className="text-cream/25">/</span>
                   <span className="font-latin" dir="ltr">
-                    SPC LIBRARY
+                    SPECTRUM LIBRARY
                   </span>
                 </span>
                 <h1 className="mt-6 font-display text-[clamp(1.9rem,4.2vw,3.4rem)] font-semibold uppercase leading-[1.2] text-cream">
-                  Question Banks <span className="text-caramel-light">(SPC)</span>
+                  Question Banks
                 </h1>
                 <p className="mt-5 max-w-xl text-[15px] leading-8 text-cream/60">
                   A curated library of question banks from the Spectrum team. Each

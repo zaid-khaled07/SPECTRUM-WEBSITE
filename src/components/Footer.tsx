@@ -25,7 +25,7 @@ export function Footer({ navigate, onGoals }: FooterProps) {
             <button
               type="button"
               onClick={() => navigate('/')}
-              aria-label="Spectrum SPC — Home"
+              aria-label="Spectrum — Home"
               className="rounded-2xl transition-opacity hover:opacity-85"
             >
               <SpectrumLogo light />
@@ -116,7 +116,7 @@ export function Footer({ navigate, onGoals }: FooterProps) {
         <div className="mt-6 flex flex-col gap-3 border-t border-cream/10 pt-6 text-[11px] text-cream/35 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-1.5">
             <span className="font-latin" dir="ltr">
-              © {year} Spectrum SPC
+              © {year} Spectrum
             </span>
             <span className="text-cream/20">—</span>
             <span>All rights reserved.</span>

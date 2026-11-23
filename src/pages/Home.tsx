@@ -75,7 +75,7 @@ export function Home({ navigate, onGoals }: HomeProps) {
                   {hero.badge}
                 </span>
                 <span className="font-latin text-[9px] uppercase tracking-[0.26em] text-ink/35" dir="ltr">
-                  SPC · BAU
+                  SPECTRUM · BAU
                 </span>
               </motion.div>
 
@@ -366,7 +366,7 @@ function HeroVisual({
               dir="ltr"
             >
               <span>Al-Balqa Applied University</span>
-              <span>SPC — 01</span>
+              <span>SPECTRUM — 01</span>
             </div>
 
             <div className="flex flex-1 flex-col items-center justify-center py-6">
@@ -429,7 +429,7 @@ function HeroVisual({
           className="absolute -right-4 top-16 hidden items-center gap-2 rounded-2xl border border-espresso/10 bg-ivory/95 px-3.5 py-2.5 shadow-card backdrop-blur sm:flex"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-espresso text-[9px] font-semibold text-cream">
-            SPC
+            S
           </span>
           <span className="font-latin text-[10px] font-medium uppercase tracking-[0.12em] text-ink/60">
             Student Team
@@ -456,7 +456,7 @@ function HeroVisual({
             className="absolute -bottom-6 -right-3 hidden items-center gap-3 rounded-2xl border border-espresso/10 bg-ivory/95 px-4 py-3 shadow-card backdrop-blur md:flex"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-caramel to-bark font-latin text-[10px] font-semibold text-cream">
-              {getInitials(presidentLatinName ?? presidentName ?? 'SPC')}
+              {getInitials(presidentLatinName ?? presidentName ?? 'Spectrum')}
             </span>
             <span>
               <span className="block uppercase text-[11px] font-semibold text-ink">{presidentName}</span>

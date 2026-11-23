@@ -5,7 +5,7 @@ export const createDefaultContent = (): SiteContent => ({
   updatedAt: '',
   site: {
     teamName: 'Spectrum',
-    acronym: 'SPC',
+    acronym: '',
     taglineEn: 'From Binary to Beyond',
     taglineAr: 'من الباينري إلى ما بعد',
     university: 'Al-Balqa Applied University',

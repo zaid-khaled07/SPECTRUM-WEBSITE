@@ -9,7 +9,7 @@ export function SpectrumMark({ className = 'h-11 w-11' }: { className?: string }
     <svg
       viewBox="0 0 80 80"
       role="img"
-      aria-label="Spectrum SPC logo"
+      aria-label="Spectrum logo"
       className={className}
     >
       <defs>
@@ -67,27 +67,15 @@ interface SpectrumLogoProps {
 export function SpectrumLogo({ light = false, compact = false, className = '' }: SpectrumLogoProps) {
   const primary = light ? 'text-ivory' : 'text-espresso'
   const muted = light ? 'text-cream/55' : 'text-ink/50'
-  const badge = light
-    ? 'border-cream/25 bg-cream/10 text-cream/80'
-    : 'border-espresso/15 bg-espresso/5 text-espresso/70'
-
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <SpectrumMark className={compact ? 'h-10 w-10 shrink-0' : 'h-12 w-12 shrink-0'} />
       <span className="flex min-w-0 flex-col gap-[5px]">
-        <span className="flex items-center gap-2">
-          <span
-            className={`font-latin text-[16px] font-semibold uppercase leading-none tracking-[0.17em] sm:text-[17px] ${primary}`}
-            dir="ltr"
-          >
-            Spectrum
-          </span>
-          <span
-            className={`rounded-full border px-1.5 py-[2px] font-latin text-[8.5px] font-semibold tracking-[0.12em] ${badge}`}
-            dir="ltr"
-          >
-            SPC
-          </span>
+        <span
+          className={`font-latin text-[16px] font-semibold uppercase leading-none tracking-[0.17em] sm:text-[17px] ${primary}`}
+          dir="ltr"
+        >
+          Spectrum
         </span>
         <span
           className={`font-latin text-[8px] uppercase leading-none tracking-[0.21em] sm:text-[8.5px] ${muted}`}

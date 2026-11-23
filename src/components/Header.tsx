@@ -19,7 +19,7 @@ export function HeaderBrand({ light = false }: { light?: boolean }) {
     <span className="flex items-center gap-3">
       <img
         src={logoUrl}
-        alt="Spectrum SPC logo"
+        alt="Spectrum logo"
         className={`h-12 w-12 rounded-2xl object-cover shadow-card sm:h-[52px] sm:w-[52px] ${
           light ? 'ring-1 ring-cream/25' : 'ring-1 ring-espresso/15'
         }`}
@@ -30,7 +30,7 @@ export function HeaderBrand({ light = false }: { light?: boolean }) {
             light ? 'text-cream' : 'text-espresso'
           }`}
         >
-          Spectrum SPC
+          Spectrum
         </span>
         <span
           className={`mt-1.5 font-latin text-[8px] uppercase tracking-[0.3em] sm:text-[9px] ${
@@ -88,7 +88,7 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-caramel-light" />
             </span>
             <span className="font-latin tracking-[0.2em] text-cream/80" dir="ltr">
-              SPECTRUM SPC
+              SPECTRUM
             </span>
             <span className="hidden text-cream/20 sm:inline">/</span>
             <span className="hidden font-latin uppercase tracking-[0.18em] text-cream/65 sm:inline" dir="ltr">
@@ -99,7 +99,7 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
             {content.site.university}
           </span>
           <span className="font-latin tracking-[0.2em] text-cream/45 sm:hidden" dir="ltr">
-            BAU · SPC
+            BAU · SPECTRUM
           </span>
         </div>
       </div>
@@ -109,7 +109,7 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
           <button
             type="button"
             onClick={() => navigate('/')}
-            aria-label="Spectrum SPC — Home"
+            aria-label="Spectrum — Home"
             className="rounded-2xl transition-opacity duration-300 hover:opacity-80"
           >
             <HeaderBrand />
@@ -197,7 +197,7 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                 <button
                   type="button"
                   onClick={() => navigate('/')}
-                  aria-label="Spectrum SPC — Home"
+                  aria-label="Spectrum — Home"
                 >
                   <HeaderBrand light />
                 </button>

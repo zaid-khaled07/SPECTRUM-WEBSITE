@@ -13,9 +13,9 @@ export default function App() {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      '/': 'Spectrum SPC | From Binary to Beyond',
-      '/team': 'Team Members | Spectrum SPC',
-      '/questions': 'Question Banks | Spectrum SPC',
+      '/': 'Spectrum | From Binary to Beyond',
+      '/team': 'Team Members | Spectrum',
+      '/questions': 'Question Banks | Spectrum',
     }
     document.title = titles[route]
   }, [route])

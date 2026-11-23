@@ -92,7 +92,7 @@ export function Team({ navigate, onGoals }: TeamProps) {
                   {teamPage.eyebrow}
                   <span className="text-cream/25">/</span>
                   <span className="font-latin" dir="ltr">
-                    SPC TEAM
+                    SPECTRUM TEAM
                   </span>
                 </span>
                 <h1 className="mt-6 font-display text-[clamp(2.1rem,4.6vw,3.7rem)] font-semibold leading-[1.25] text-cream">
@@ -298,7 +298,7 @@ function PresidentCard({ member, number }: { member: Member; number: number }) {
             className="font-latin text-[8px] uppercase tracking-[0.28em] text-cream/25"
             dir="ltr"
           >
-            SPC / Leadership
+            Spectrum / Leadership
           </span>
         </div>
       </div>
