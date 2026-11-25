@@ -30,7 +30,8 @@ const AVATAR_GRADIENTS = [
 ]
 
 const TEAM_DOTS: Record<string, string> = {
-  'Logic Team': 'bg-red',
+  'Logistics Team': 'bg-red',
+  'Technical Team': 'bg-red',
   'Research Team': 'bg-red-dark',
   'Relations Team': 'bg-maroon',
   'Media Team': 'bg-red',
@@ -40,6 +41,7 @@ const TEAM_DOTS: Record<string, string> = {
 export function Team({ navigate, onGoals }: TeamProps) {
   const { content } = useContent()
   const { members, teamPage } = content
+  const reduced = useReducedMotion()
 
   const president = members.find((member) => member.tier === 'president')
   const vice = members.filter((member) => member.tier === 'vice')
@@ -76,9 +78,9 @@ export function Team({ navigate, onGoals }: TeamProps) {
 
             <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
               <motion.div
-                initial={{ opacity: 0, y: 22 }}
+                initial={reduced ? false : { opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: EASE }}
+                transition={{ duration: reduced ? 0.01 : 0.8, ease: EASE }}
                 className="max-w-2xl"
               >
                 <span className="inline-flex items-center gap-2.5 rounded-full border border-red/30 bg-black/25 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-paper/65">
@@ -96,9 +98,13 @@ export function Team({ navigate, onGoals }: TeamProps) {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, scale: 0.92 }}
+                initial={reduced ? false : { opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.9, delay: 0.18, ease: EASE }}
+                transition={{
+                  duration: reduced ? 0.01 : 0.9,
+                  delay: reduced ? 0 : 0.18,
+                  ease: EASE,
+                }}
                 className="relative hidden h-60 w-60 shrink-0 items-center justify-center lg:flex xl:h-64 xl:w-64"
                 aria-hidden="true"
               >
@@ -228,10 +234,11 @@ function GroupLabel({ title }: { title: string }) {
 }
 
 function PresidentCard({ member, number }: { member: Member; number: number }) {
+  const reduced = useReducedMotion()
   return (
     <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.35, ease: EASE }}
+      whileHover={reduced ? undefined : { y: -4 }}
+      transition={{ duration: reduced ? 0.01 : 0.35, ease: EASE }}
       className="grain grain-light relative overflow-hidden rounded-[2rem] border border-red/25 bg-maroon p-6 text-paper shadow-warm sm:p-9"
     >
       <SpectrumArcs className="pointer-events-none absolute -bottom-16 -left-10 h-64 w-96 text-red/15" />
@@ -296,13 +303,14 @@ function PresidentCard({ member, number }: { member: Member; number: number }) {
 }
 
 function ViceCard({ member, number }: { member: Member; number: number }) {
+  const reduced = useReducedMotion()
   return (
     <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.35, ease: EASE }}
-      className="relative h-full overflow-hidden rounded-2xl border border-paper/10 bg-black p-6 text-paper shadow-card sm:p-8"
+      whileHover={reduced ? undefined : { y: -4 }}
+      transition={{ duration: reduced ? 0.01 : 0.35, ease: EASE }}
+      className="group relative h-full overflow-hidden rounded-2xl border border-paper/10 bg-black p-6 text-paper shadow-card sm:p-8"
     >
-      <div className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-red transition-transform duration-500 hover:scale-x-100" />
+      <div className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-red transition-transform duration-500 group-hover:scale-x-100" />
       <SpectrumArcs className="pointer-events-none absolute -bottom-12 -left-8 h-48 w-72 text-red/10" />
       <span className="absolute left-6 top-5 text-[11px] tracking-[0.16em] text-paper/30">{padNumber(number)}</span>
       <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
@@ -346,11 +354,12 @@ function ViceCard({ member, number }: { member: Member; number: number }) {
 
 function MemberCard({ member, number }: { member: Member; number: number }) {
   const accent = AVATAR_GRADIENTS[number % AVATAR_GRADIENTS.length]
+  const reduced = useReducedMotion()
 
   return (
     <motion.article
-      whileHover={{ y: -6 }}
-      transition={{ duration: 0.35, ease: EASE }}
+      whileHover={reduced ? undefined : { y: -6 }}
+      transition={{ duration: reduced ? 0.01 : 0.35, ease: EASE }}
       className="group relative h-full overflow-hidden rounded-2xl border border-black/10 bg-paper p-6 text-black shadow-card transition-colors duration-500 hover:border-red"
     >
       <div className="absolute -right-12 -top-16 h-40 w-40 rounded-full bg-red/[0.07] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />

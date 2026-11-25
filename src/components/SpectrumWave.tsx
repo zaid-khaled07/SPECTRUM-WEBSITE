@@ -109,10 +109,10 @@ export function SpectrumWave() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(184,40,40,0.14),transparent_68%)]" />
 
       <motion.div
-        initial={{ opacity: 0, scale: 0.985 }}
+        initial={reduced ? false : { opacity: 0, scale: 0.985 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 1.1, ease: EASE }}
+        transition={{ duration: reduced ? 0.01 : 1.1, ease: EASE }}
         className="relative h-[150px] w-full sm:h-[190px]"
         style={{
           maskImage:
@@ -130,10 +130,14 @@ export function SpectrumWave() {
           {LAYER_PATHS.map((layer, index) => (
             <motion.g
               key={layer.id}
-              initial={{ opacity: 0 }}
+              initial={reduced ? false : { opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 1.4, delay: 0.15 + index * 0.14, ease: EASE }}
+              transition={{
+                duration: reduced ? 0.01 : 1.4,
+                delay: reduced ? 0 : 0.15 + index * 0.14,
+                ease: EASE,
+              }}
             >
               <motion.g
                 animate={
@@ -186,10 +190,14 @@ export function SpectrumWave() {
         </svg>
 
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={reduced ? false : { opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
+          transition={{
+            duration: reduced ? 0.01 : 0.9,
+            delay: reduced ? 0 : 0.35,
+            ease: EASE,
+          }}
           className="absolute inset-0 flex items-center justify-center"
         >
           <span className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-red/30 bg-black/85 px-4 py-2 text-[8px] font-medium uppercase tracking-[0.22em] text-paper/60 shadow-[0_18px_40px_-28px_rgba(184,40,40,0.65)] backdrop-blur sm:gap-3 sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.3em]">

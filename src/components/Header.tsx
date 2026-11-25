@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Instagram, Menu, X } from 'lucide-react'
 import { SpectrumArcs } from './SpectrumArcs'
@@ -26,6 +26,8 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
   const { content } = useContent()
   const [menuOpen, setMenuOpen] = useState(false)
   const reduced = useReducedMotion()
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setMenuOpen(false)
@@ -33,15 +35,44 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
 
   useEffect(() => {
     if (!menuOpen) return
+    const previousActive = document.activeElement
+    const focusFrame = window.requestAnimationFrame(() => closeButtonRef.current?.focus())
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const focusable = Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      )
+      if (focusable.length === 0) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      if (!dialogRef.current?.contains(active)) {
+        event.preventDefault()
+        first.focus()
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
     return () => {
+      window.cancelAnimationFrame(focusFrame)
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKey)
+      if (previousActive instanceof HTMLElement) previousActive.focus()
     }
   }, [menuOpen])
 
@@ -110,7 +141,11 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                     <motion.span
                       layoutId="header-active-line"
                       className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-red"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      transition={
+                        reduced
+                          ? { duration: 0.01 }
+                          : { type: 'spring', stiffness: 420, damping: 34 }
+                      }
                     />
                   )}
                 </button>
@@ -155,12 +190,13 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            ref={dialogRef}
             id="mobile-navigation"
             className="fixed inset-0 z-[80] lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: reduced ? 0.01 : 0.25 }}
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
@@ -185,6 +221,7 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                   <HeaderBrand light />
                 </button>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Close menu"
@@ -211,7 +248,11 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                       }}
                       initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.18 + index * 0.08, duration: 0.5, ease: EASE }}
+                      transition={{
+                        delay: reduced ? 0 : 0.18 + index * 0.08,
+                        duration: reduced ? 0.01 : 0.5,
+                        ease: EASE,
+                      }}
                       className="group flex w-full items-center justify-between gap-4 border-b border-paper/10 py-5 text-left"
                     >
                       <span className="flex items-baseline gap-4">
@@ -230,7 +271,7 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.45, duration: 0.5 }}
+                  transition={{ delay: reduced ? 0 : 0.45, duration: reduced ? 0.01 : 0.5 }}
                   className="mt-10 flex flex-col gap-6"
                 >
                   <div className="flex flex-wrap items-center gap-3">

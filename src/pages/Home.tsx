@@ -47,15 +47,19 @@ export function Home({ navigate, onGoals }: HomeProps) {
   const { content } = useContent()
   const { hero, goals, goalsSection, members, cta } = content
   const president = members.find((member) => member.tier === 'president')
+  const reduced = useReducedMotion()
 
   useEffect(() => {
     if (window.sessionStorage.getItem('spectrum:scroll-target') !== 'goals') return
     window.sessionStorage.removeItem('spectrum:scroll-target')
     const timer = window.setTimeout(() => {
-      document.getElementById('goals')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 420)
+      document.getElementById('goals')?.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        block: 'start',
+      })
+    }, reduced ? 0 : 420)
     return () => window.clearTimeout(timer)
-  }, [])
+  }, [reduced])
 
   return (
     <>
@@ -69,7 +73,11 @@ export function Home({ navigate, onGoals }: HomeProps) {
 
         <div className="shell relative">
           <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 xl:gap-20">
-            <motion.div variants={heroStagger} initial="hidden" animate="visible">
+            <motion.div
+              variants={heroStagger}
+              initial={reduced ? false : 'hidden'}
+              animate="visible"
+            >
               <motion.div variants={heroItem} className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <span className="inline-flex items-center gap-2.5 rounded-full border border-red/30 bg-red/10 px-4 py-2 text-[10px] font-medium text-paper/75 backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full bg-red shadow-[0_0_16px_rgba(184,40,40,0.9)]" />
@@ -148,10 +156,14 @@ export function Home({ navigate, onGoals }: HomeProps) {
             ].map((item, index) => (
               <motion.article
                 key={item.label}
-                initial={{ opacity: 0, y: 22 }}
+                initial={reduced ? false : { opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT}
-                transition={{ duration: 0.65, delay: index * 0.08, ease: EASE }}
+                transition={{
+                  duration: reduced ? 0.01 : 0.65,
+                  delay: reduced ? 0 : index * 0.08,
+                  ease: EASE,
+                }}
                 className="group relative px-1 py-8 md:px-7 md:py-9 lg:px-9"
               >
                 <div className="flex items-center justify-between gap-4">
@@ -206,11 +218,15 @@ export function Home({ navigate, onGoals }: HomeProps) {
             {goals.map((goal, index) => (
               <motion.article
                 key={goal.id}
-                initial={{ opacity: 0, y: 26 }}
+                initial={reduced ? false : { opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT}
-                transition={{ duration: 0.7, delay: (index % 3) * 0.08, ease: EASE }}
-                whileHover={{ y: -6 }}
+                transition={{
+                  duration: reduced ? 0.01 : 0.7,
+                  delay: reduced ? 0 : (index % 3) * 0.08,
+                  ease: EASE,
+                }}
+                whileHover={reduced ? undefined : { y: -6 }}
                 className="group relative flex min-h-[270px] flex-col overflow-hidden rounded-2xl border border-paper/10 bg-black p-6 text-paper shadow-card sm:p-7"
               >
                 <div className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-red transition-transform duration-500 group-hover:scale-x-100" />
@@ -247,7 +263,18 @@ export function Home({ navigate, onGoals }: HomeProps) {
               Spectrum · Strength in difference
             </span>
             <blockquote className="mt-7 max-w-4xl font-display text-[clamp(1.8rem,3.8vw,3.2rem)] font-medium leading-[1.35] tracking-[-0.035em] text-paper">
-              “{goalsSection.quote}”
+              “{goalsSection.quote.split(/(\bSPECTRUM\b)/i).map((part, index) =>
+                part.toUpperCase() === 'SPECTRUM' ? (
+                  <mark
+                    key={`${part}-${index}`}
+                    className="rounded-md bg-red px-2 py-1 text-paper [box-decoration-break:clone] [-webkit-box-decoration-break:clone]"
+                  >
+                    {part}
+                  </mark>
+                ) : (
+                  part
+                ),
+              )}”
             </blockquote>
             <div className="mt-8 flex items-center gap-1.5">
               <span className="h-1 w-12 rounded-full bg-red" />
@@ -348,9 +375,13 @@ function HeroVisual({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.96, y: 24 }}
+      initial={reduced ? false : { opacity: 0, scale: 0.96, y: 24 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 1, delay: 0.18, ease: EASE }}
+      transition={{
+        duration: reduced ? 0.01 : 1,
+        delay: reduced ? 0 : 0.18,
+        ease: EASE,
+      }}
       className="relative mx-auto w-full max-w-[520px]"
     >
       <div

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
@@ -10,6 +10,7 @@ import { EASE } from './lib/motion'
 
 export default function App() {
   const { route, navigate } = useHashRoute()
+  const reduced = useReducedMotion()
 
   useEffect(() => {
     const titles: Record<string, string> = {
@@ -22,7 +23,10 @@ export default function App() {
 
   const onGoals = () => {
     if (route === '/') {
-      document.getElementById('goals')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      document.getElementById('goals')?.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        block: 'start',
+      })
       return
     }
     window.sessionStorage.setItem('spectrum:scroll-target', 'goals')
@@ -32,7 +36,7 @@ export default function App() {
   const skipToContent = () => {
     const main = document.getElementById('main-content')
     main?.focus()
-    main?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    main?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
   }
 
   return (
@@ -48,10 +52,10 @@ export default function App() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={route}
-          initial={{ opacity: 0, y: 10 }}
+          initial={reduced ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.4, ease: EASE }}
+          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          transition={{ duration: reduced ? 0.01 : 0.4, ease: EASE }}
           className="flex min-h-screen flex-col"
         >
           <Header route={route} navigate={navigate} onGoals={onGoals} />

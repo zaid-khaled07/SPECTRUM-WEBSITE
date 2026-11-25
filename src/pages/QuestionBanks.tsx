@@ -56,9 +56,9 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
 
             <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
               <motion.div
-                initial={{ opacity: 0, y: 22 }}
+                initial={reduced ? false : { opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: EASE }}
+                transition={{ duration: reduced ? 0.01 : 0.8, ease: EASE }}
                 className="max-w-2xl"
               >
                 <span className="inline-flex items-center gap-2.5 rounded-full border border-red/30 bg-black/25 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-paper/65">
@@ -91,9 +91,13 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, scale: 0.92 }}
+                initial={reduced ? false : { opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.9, delay: 0.18, ease: EASE }}
+                transition={{
+                  duration: reduced ? 0.01 : 0.9,
+                  delay: reduced ? 0 : 0.18,
+                  ease: EASE,
+                }}
                 className="relative hidden h-60 w-60 shrink-0 items-center justify-center lg:flex xl:h-64 xl:w-64"
                 aria-hidden="true"
               >
@@ -143,7 +147,7 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
               <Reveal key={bank.id} delay={(index % 3) * 0.06}>
                 <motion.article
                   whileHover={reduced ? undefined : { y: -6 }}
-                  transition={{ duration: 0.35, ease: EASE }}
+                  transition={{ duration: reduced ? 0.01 : 0.35, ease: EASE }}
                   className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-paper/10 bg-black p-6 text-paper shadow-card sm:p-7"
                 >
                   <div className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-red transition-transform duration-500 group-hover:scale-x-100" />
