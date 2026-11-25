@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Instagram, Menu, X } from 'lucide-react'
 import { SpectrumArcs } from './SpectrumArcs'
+import { SpectrumLogo } from './SpectrumLogo'
 import { useContent } from '../context/ContentContext'
 import type { Route } from '../hooks/useHashRoute'
 import { EASE } from '../lib/motion'
 import { INSTAGRAM_URL, JOIN_FORM_URL } from '../lib/links'
-import logoUrl from '../assets/logo.jpg'
 
 interface HeaderProps {
   route: Route
@@ -14,32 +14,10 @@ interface HeaderProps {
   onGoals: () => void
 }
 
-export function HeaderBrand({ light = false }: { light?: boolean }) {
+export function HeaderBrand({ light = true }: { light?: boolean }) {
   return (
-    <span className="flex items-center gap-3">
-      <img
-        src={logoUrl}
-        alt="Spectrum logo"
-        className={`h-12 w-12 rounded-2xl object-cover shadow-card sm:h-[52px] sm:w-[52px] ${
-          light ? 'ring-1 ring-cream/25' : 'ring-1 ring-espresso/15'
-        }`}
-      />
-      <span className="flex flex-col items-start leading-none">
-        <span
-          className={`font-display text-[19px] font-semibold tracking-tight sm:text-[21px] ${
-            light ? 'text-cream' : 'text-espresso'
-          }`}
-        >
-          Spectrum
-        </span>
-        <span
-          className={`mt-1.5 font-latin text-[8px] uppercase tracking-[0.3em] sm:text-[9px] ${
-            light ? 'text-caramel-light/80' : 'text-ink/45'
-          }`}
-        >
-          From Binary to Beyond
-        </span>
-      </span>
+    <span className="inline-flex items-center">
+      <SpectrumLogo light={light} compact />
     </span>
   )
 }
@@ -80,75 +58,75 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="border-b border-cream/10 bg-espresso text-cream/70">
-        <div className="shell flex h-9 items-center justify-between gap-4 text-[10px]">
+      <div className="border-b border-red/30 bg-maroon text-paper/65">
+        <div className="shell flex h-8 items-center justify-between gap-4 text-[9px] sm:text-[10px]">
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-caramel-light opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-caramel-light" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-70" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red" />
             </span>
-            <span className="font-latin tracking-[0.2em] text-cream/80" dir="ltr">
-              SPECTRUM
+            <span className="font-medium uppercase tracking-[0.22em] text-paper/85" dir="ltr">
+              Spectrum
             </span>
-            <span className="hidden text-cream/20 sm:inline">/</span>
-            <span className="hidden font-latin uppercase tracking-[0.18em] text-cream/65 sm:inline" dir="ltr">
+            <span className="hidden text-paper/20 sm:inline">/</span>
+            <span className="hidden uppercase tracking-[0.18em] sm:inline" dir="ltr">
               From Binary to Beyond
             </span>
           </div>
-          <span className="hidden font-latin tracking-[0.08em] text-cream/55 sm:inline" dir="ltr">
+          <span className="hidden tracking-[0.06em] sm:inline" dir="ltr">
             {content.site.university}
           </span>
-          <span className="font-latin tracking-[0.2em] text-cream/45 sm:hidden" dir="ltr">
-            BAU · SPECTRUM
+          <span className="uppercase tracking-[0.2em] text-paper/45 sm:hidden" dir="ltr">
+            BAU · Spectrum
           </span>
         </div>
       </div>
 
-      <div className="border-b border-espresso/10 bg-cream/85 backdrop-blur-xl">
-        <div className="shell flex h-[78px] items-center justify-between gap-3">
+      <div className="border-b border-paper/10 bg-black/95 backdrop-blur-xl">
+        <div className="shell flex h-[76px] items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => navigate('/')}
             aria-label="Spectrum — Home"
-            className="rounded-2xl transition-opacity duration-300 hover:opacity-80"
+            className="rounded-md transition-opacity duration-300 hover:opacity-80"
           >
             <HeaderBrand />
           </button>
 
           <nav aria-label="Main navigation" className="hidden lg:block">
-            <div className="flex items-center gap-1 rounded-full border border-espresso/10 bg-white/45 p-1.5 shadow-inset">
+            <div className="flex items-center gap-7">
               {deskLinks.map((link) => (
                 <button
                   key={link.label}
                   type="button"
                   onClick={link.action}
                   aria-current={link.active ? 'page' : undefined}
-                  className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300 ${
-                    link.active ? 'text-ivory' : 'text-ink/65 hover:text-ink'
+                  className={`relative py-2 text-[13px] font-medium transition-colors duration-300 ${
+                    link.active ? 'text-paper' : 'text-paper/55 hover:text-paper'
                   }`}
                 >
+                  {link.label}
                   {link.active && (
                     <motion.span
-                      layoutId="header-active-pill"
-                      className="absolute inset-0 -z-0 rounded-full bg-espresso"
-                      transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                      layoutId="header-active-line"
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-red"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
-                  <span className="relative z-10">{link.label}</span>
                 </button>
               ))}
             </div>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <a
               href={JOIN_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary group hidden !px-5 !py-2.5 !text-[13px] sm:inline-flex"
+              className="btn-primary group hidden !min-h-10 !rounded-lg !px-4 !py-2 !text-xs sm:inline-flex"
             >
               Join Spectrum
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
             </a>
             <a
               href={INSTAGRAM_URL}
@@ -156,7 +134,7 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
               rel="noreferrer"
               aria-label="Spectrum on Instagram"
               title="Spectrum on Instagram"
-              className="hidden h-10 w-10 items-center justify-center rounded-full border border-espresso/15 text-ink/50 transition duration-300 hover:border-espresso/30 hover:bg-white/50 hover:text-espresso lg:inline-flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-lg border border-paper/15 text-paper/55 transition duration-300 hover:border-red hover:bg-maroon hover:text-paper lg:inline-flex"
             >
               <Instagram className="h-4 w-4" strokeWidth={1.7} />
             </a>
@@ -165,7 +143,8 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-espresso/15 bg-white/40 text-espresso transition hover:bg-white/70 lg:hidden"
+              aria-controls="mobile-navigation"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-paper/15 bg-black text-paper transition hover:border-red hover:bg-maroon lg:hidden"
             >
               <Menu className="h-5 w-5" strokeWidth={1.7} />
             </button>
@@ -176,6 +155,7 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-navigation"
             className="fixed inset-0 z-[80] lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -186,14 +166,17 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
             aria-label="Navigation menu"
           >
             <motion.div
-              className="absolute inset-0 bg-espresso"
+              className="absolute inset-0 bg-black"
               initial={{ clipPath: 'circle(0% at 92% 6%)' }}
               animate={{ clipPath: 'circle(145% at 92% 6%)' }}
               exit={{ clipPath: 'circle(0% at 92% 6%)' }}
               transition={{ duration: reduced ? 0.01 : 0.58, ease: EASE }}
             />
-            <div className="grain grain-light relative flex h-full flex-col overflow-y-auto text-cream">
-              <div className="shell flex h-[88px] shrink-0 items-center justify-between">
+            <div className="grain grain-light relative flex h-full flex-col overflow-y-auto text-paper">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_18%,rgba(184,40,40,0.22),transparent_34%)]" />
+              <SpectrumArcs className="pointer-events-none absolute -bottom-8 left-0 h-64 w-[420px] text-red/20" />
+
+              <div className="shell relative z-10 flex h-[92px] shrink-0 items-center justify-between">
                 <button
                   type="button"
                   onClick={() => navigate('/')}
@@ -205,13 +188,13 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label="Close menu"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream/80 transition hover:bg-cream/10"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-paper/20 text-paper/80 transition hover:border-red hover:bg-maroon"
                 >
                   <X className="h-5 w-5" strokeWidth={1.7} />
                 </button>
               </div>
 
-              <div className="shell flex flex-1 flex-col justify-center py-8">
+              <div className="shell relative z-10 flex flex-1 flex-col justify-center py-8">
                 <nav aria-label="Mobile navigation">
                   {[
                     { label: 'Home', action: () => navigate('/') },
@@ -229,17 +212,17 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                       initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.18 + index * 0.08, duration: 0.5, ease: EASE }}
-                      className="group flex w-full items-center justify-between gap-4 border-b border-cream/10 py-5 text-left"
+                      className="group flex w-full items-center justify-between gap-4 border-b border-paper/10 py-5 text-left"
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="font-latin text-[11px] tracking-[0.2em] text-cream/35">
+                        <span className="text-[10px] tracking-[0.2em] text-red">
                           {`0${index + 1}`}
                         </span>
-                        <span className="font-display text-3xl font-medium text-cream transition group-hover:text-caramel-light">
+                        <span className="font-display text-3xl font-medium tracking-[-0.03em] text-paper transition group-hover:text-red sm:text-4xl">
                           {link.label}
                         </span>
                       </span>
-                      <ArrowRight className="h-5 w-5 translate-x-0 text-cream/30 transition group-hover:translate-x-1 group-hover:text-caramel-light" />
+                      <ArrowRight className="h-5 w-5 text-paper/25 transition group-hover:translate-x-1 group-hover:text-red" />
                     </motion.button>
                   ))}
                 </nav>
@@ -256,7 +239,7 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMenuOpen(false)}
-                      className="btn-light group"
+                      className="btn-primary group"
                     >
                       Join Spectrum
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -266,24 +249,22 @@ export function Header({ route, navigate, onGoals }: HeaderProps) {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Spectrum on Instagram"
-                      className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-cream/20 text-cream/70 transition hover:border-cream/40 hover:bg-cream/10 hover:text-cream"
+                      className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-paper/20 text-paper/70 transition hover:border-red hover:bg-maroon hover:text-paper"
                     >
                       <Instagram className="h-5 w-5" strokeWidth={1.6} />
                     </a>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 border-t border-cream/10 pt-5">
-                    <p className="font-latin text-xs leading-6 text-cream/45" dir="ltr">
+                  <div className="flex items-center justify-between gap-4 border-t border-paper/10 pt-5">
+                    <p className="text-xs leading-6 text-paper/45" dir="ltr">
                       {content.site.university}
                     </p>
-                    <p className="font-latin text-[9px] uppercase tracking-[0.22em] text-cream/30" dir="ltr">
+                    <p className="text-[9px] uppercase tracking-[0.22em] text-paper/30" dir="ltr">
                       Binary → Beyond
                     </p>
                   </div>
                 </motion.div>
               </div>
-
-              <SpectrumArcs className="pointer-events-none absolute -bottom-10 left-0 h-44 w-72 text-cream/10" />
             </div>
           </motion.div>
         )}

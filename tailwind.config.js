@@ -4,30 +4,37 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: '#F7EFE3',
-        ivory: '#FDF9F2',
-        linen: '#F1E3D0',
-        sand: '#E6D3BB',
-        dune: '#D8BFA0',
-        caramel: {
-          DEFAULT: '#B67845',
-          light: '#D5A16A',
-          dark: '#8B532C',
+        paper: '#F9F9F7',
+        black: '#0A0A0A',
+        maroon: '#3A1414',
+        red: {
+          DEFAULT: '#B82828',
+          dark: '#8A2418',
         },
-        copper: '#C98B55',
-        bark: '#4B2F1F',
-        espresso: '#2A1A10',
-        ink: '#251810',
+        cream: '#F9F9F7',
+        ivory: '#F9F9F7',
+        linen: '#F9F9F7',
+        sand: '#3A1414',
+        dune: '#3A1414',
+        caramel: {
+          DEFAULT: '#B82828',
+          light: '#B82828',
+          dark: '#8A2418',
+        },
+        copper: '#B82828',
+        bark: '#3A1414',
+        espresso: '#0A0A0A',
+        ink: '#0A0A0A',
       },
       fontFamily: {
-        sans: ['"IBM Plex Sans Arabic"', 'Tahoma', 'Arial', 'sans-serif'],
-        display: ['Alexandria', '"IBM Plex Sans Arabic"', 'Tahoma', 'sans-serif'],
+        sans: ['"Space Grotesk"', 'Arial', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Arial', 'sans-serif'],
         latin: ['"Space Grotesk"', 'Arial', 'sans-serif'],
       },
       boxShadow: {
-        warm: '0 30px 70px -35px rgba(61, 37, 20, 0.45)',
-        card: '0 18px 45px -28px rgba(61, 37, 20, 0.4)',
-        inset: 'inset 0 1px 0 rgba(255, 250, 240, 0.6)',
+        warm: '0 34px 90px -42px rgba(184, 40, 40, 0.55)',
+        card: '0 22px 60px -38px rgba(10, 10, 10, 0.55)',
+        inset: 'inset 0 1px 0 rgba(249, 249, 247, 0.08)',
       },
       borderRadius: {
         '4xl': '2rem',
@@ -51,8 +58,8 @@ export default {
           '100%': { backgroundPosition: '-200% 0' },
         },
         'pulse-soft': {
-          '0%, 100%': { opacity: '0.45' },
-          '50%': { opacity: '0.9' },
+          '0%, 100%': { opacity: 0.45 },
+          '50%': { opacity: 0.9 },
         },
       },
       animation: {

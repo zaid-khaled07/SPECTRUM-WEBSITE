@@ -24,43 +24,43 @@ const LAYERS: WaveLayer[] = [
     amplitude: 70,
     period: 960,
     phase: 260,
-    stroke: '#8B532C',
+    stroke: '#8A2418',
     width: 1.2,
-    opacity: 0.24,
+    opacity: 0.35,
     duration: 74,
     direction: 1,
   },
   {
-    id: 'wave-bark',
+    id: 'wave-maroon',
     amplitude: 52,
     period: 720,
     phase: 0,
-    stroke: '#4B2F1F',
+    stroke: '#3A1414',
     width: 1.4,
-    opacity: 0.32,
+    opacity: 0.75,
     duration: 58,
     direction: -1,
   },
   {
-    id: 'wave-caramel',
+    id: 'wave-red',
     amplitude: 38,
     period: 520,
     phase: 130,
-    stroke: '#B67845',
+    stroke: '#B82828',
     width: 2,
-    opacity: 0.6,
+    opacity: 0.72,
     duration: 40,
     direction: 1,
     nodes: true,
   },
   {
-    id: 'wave-light',
+    id: 'wave-paper',
     amplitude: 24,
     period: 350,
     phase: 40,
-    stroke: '#D5A16A',
-    width: 2.6,
-    opacity: 0.75,
+    stroke: '#F9F9F7',
+    width: 2.2,
+    opacity: 0.55,
     duration: 28,
     direction: -1,
     nodes: true,
@@ -104,9 +104,9 @@ export function SpectrumWave() {
   return (
     <section
       aria-hidden="true"
-      className="relative overflow-hidden border-y border-espresso/10 bg-linen/60"
+      className="relative overflow-hidden border-y border-paper/10 bg-black"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(213,161,106,0.16),transparent_68%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(184,40,40,0.14),transparent_68%)]" />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.985 }}
@@ -192,10 +192,10 @@ export function SpectrumWave() {
           transition={{ duration: 0.9, delay: 0.35, ease: EASE }}
           className="absolute inset-0 flex items-center justify-center"
         >
-          <span className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-espresso/10 bg-cream/80 px-4 py-2 font-latin text-[8px] font-medium uppercase tracking-[0.22em] text-ink/55 shadow-[0_18px_40px_-28px_rgba(42,26,16,0.5)] backdrop-blur sm:gap-3 sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.3em]">
+          <span className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-red/30 bg-black/85 px-4 py-2 text-[8px] font-medium uppercase tracking-[0.22em] text-paper/60 shadow-[0_18px_40px_-28px_rgba(184,40,40,0.65)] backdrop-blur sm:gap-3 sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.3em]">
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-caramel/70" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-caramel" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red/70" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red" />
             </span>
             One Spectrum · Every Wavelength
           </span>

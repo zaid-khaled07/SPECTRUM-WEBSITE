@@ -15,9 +15,9 @@ export function Footer({ navigate, onGoals }: FooterProps) {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="grain grain-light relative overflow-hidden bg-espresso text-cream">
-      <SpectrumArcs className="pointer-events-none absolute -left-24 bottom-0 h-[420px] w-[640px] text-cream/[0.06]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-caramel/40 to-transparent" />
+    <footer className="grain grain-light relative overflow-hidden border-t border-red/30 bg-black text-paper">
+      <SpectrumArcs className="pointer-events-none absolute -left-24 bottom-0 h-[420px] w-[640px] text-red/[0.09]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-red to-transparent" />
 
       <div className="shell relative z-10 pt-16 pb-10 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
@@ -26,11 +26,11 @@ export function Footer({ navigate, onGoals }: FooterProps) {
               type="button"
               onClick={() => navigate('/')}
               aria-label="Spectrum — Home"
-              className="rounded-2xl transition-opacity hover:opacity-85"
+              className="rounded-md transition-opacity hover:opacity-85"
             >
               <SpectrumLogo light />
             </button>
-            <p className="mt-6 max-w-sm text-sm leading-7 text-cream/55">
+            <p className="mt-6 max-w-sm text-sm leading-7 text-paper/55">
               A student team at {content.site.university}, bringing students
               from every major together to exchange experience, train side by
               side, and grow step by step.
@@ -41,7 +41,7 @@ export function Footer({ navigate, onGoals }: FooterProps) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Spectrum on Instagram"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream/60 transition hover:border-cream/35 hover:bg-cream/5 hover:text-cream"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-paper/15 text-paper/60 transition hover:border-red hover:bg-maroon hover:text-paper"
               >
                 <Instagram className="h-4 w-4" strokeWidth={1.7} />
               </a>
@@ -49,14 +49,14 @@ export function Footer({ navigate, onGoals }: FooterProps) {
                 href={JOIN_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-cream/15 px-4 py-2.5 text-[11px] font-semibold text-cream/70 transition hover:border-cream/35 hover:bg-cream/5 hover:text-cream"
+                className="group inline-flex min-h-10 items-center gap-2 rounded-lg bg-red px-4 py-2 text-[11px] font-semibold text-paper transition hover:bg-red-dark"
               >
                 Join Spectrum
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </a>
             </div>
             <p
-              className="mt-5 text-left font-latin text-[10px] uppercase tracking-[0.3em] text-caramel-light/75"
+              className="mt-5 text-left text-[10px] uppercase tracking-[0.3em] text-red"
               dir="ltr"
             >
               {content.site.taglineEn}
@@ -64,7 +64,7 @@ export function Footer({ navigate, onGoals }: FooterProps) {
           </div>
 
           <div className="lg:col-span-3 lg:col-start-7">
-            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-cream/40">Explore</h2>
+            <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-paper/35">Explore</h2>
             <ul className="mt-5 space-y-3.5">
               {[
                 { label: 'Home', action: () => navigate('/') },
@@ -76,7 +76,7 @@ export function Footer({ navigate, onGoals }: FooterProps) {
                   <button
                     type="button"
                     onClick={link.action}
-                    className="group inline-flex items-center gap-2 text-sm text-cream/65 transition hover:text-cream"
+                    className="group inline-flex items-center gap-2 text-sm text-paper/60 transition hover:text-red"
                   >
                     <span>{link.label}</span>
                     <ArrowRight className="h-3.5 w-3.5 opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100" />
@@ -88,7 +88,7 @@ export function Footer({ navigate, onGoals }: FooterProps) {
                   href={JOIN_FORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 text-sm text-cream/65 transition hover:text-cream"
+                  className="group inline-flex items-center gap-2 text-sm text-paper/60 transition hover:text-red"
                 >
                   <span>Join Spectrum</span>
                   <ArrowRight className="h-3.5 w-3.5 opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100" />
@@ -98,32 +98,30 @@ export function Footer({ navigate, onGoals }: FooterProps) {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-cream/40">University</h2>
-            <p className="mt-5 font-latin text-sm leading-7 text-cream/65" dir="ltr">
+            <h2 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-paper/35">University</h2>
+            <p className="mt-5 text-sm leading-7 text-paper/65" dir="ltr">
               {content.site.universityEn}
             </p>
-            <p className="mt-2 text-xs text-cream/35">Jordan · A multidisciplinary student community</p>
+            <p className="mt-2 text-xs leading-6 text-paper/35">Jordan · A multidisciplinary student community</p>
           </div>
         </div>
 
         <div className="mt-14 flex gap-1.5">
-          <span className="h-1 w-16 rounded-full bg-caramel-light/80" />
-          <span className="h-1 w-8 rounded-full bg-caramel/60" />
-          <span className="h-1 w-5 rounded-full bg-cream/30" />
-          <span className="h-1 w-3 rounded-full bg-cream/15" />
+          <span className="h-1 w-16 rounded-full bg-red" />
+          <span className="h-1 w-8 rounded-full bg-red-dark" />
+          <span className="h-1 w-5 rounded-full bg-paper/30" />
+          <span className="h-1 w-3 rounded-full bg-paper/15" />
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-cream/10 pt-6 text-[11px] text-cream/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-paper/10 pt-6 text-[11px] text-paper/35 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-1.5">
-            <span className="font-latin" dir="ltr">
-              © {year} Spectrum
-            </span>
-            <span className="text-cream/20">—</span>
+            <span dir="ltr">© {year} Spectrum</span>
+            <span className="text-paper/20">—</span>
             <span>All rights reserved.</span>
           </p>
           <p className="inline-flex items-center gap-2">
             Designed with passion at {content.site.universityEn}
-            <ArrowUpRight className="h-3.5 w-3.5 text-caramel-light/70" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-red" />
           </p>
         </div>
       </div>
@@ -131,7 +129,7 @@ export function Footer({ navigate, onGoals }: FooterProps) {
       <p
         aria-hidden="true"
         dir="ltr"
-        className="pointer-events-none absolute inset-x-0 -bottom-[4vw] z-0 select-none whitespace-nowrap text-center font-latin text-[19vw] font-semibold uppercase leading-none tracking-[0.06em] text-cream/[0.04]"
+        className="pointer-events-none absolute inset-x-0 -bottom-[4vw] z-0 select-none whitespace-nowrap text-center text-[19vw] font-semibold uppercase leading-none tracking-[0.06em] text-paper/[0.035]"
       >
         Spectrum
       </p>
