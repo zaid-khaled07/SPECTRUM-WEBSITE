@@ -9,7 +9,7 @@ const GOAL_ICONS: GoalIcon[] = [
   'graduation',
   'network',
 ]
-const MEMBER_TIERS: MemberTier[] = ['president', 'vice', 'lead', 'member']
+const MEMBER_TIERS: MemberTier[] = ['chairman', 'president', 'vice', 'lead', 'member']
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -140,6 +140,7 @@ export function parseImportedContent(rawText: string): SiteContent {
 }
 
 export const TIER_LABELS: Record<MemberTier, string> = {
+  chairman: 'Chairman Team',
   president: 'Team President',
   vice: 'Vice President',
   lead: 'Team Lead',
@@ -147,6 +148,7 @@ export const TIER_LABELS: Record<MemberTier, string> = {
 }
 
 export const TIER_OPTIONS: { value: MemberTier; label: string }[] = [
+  { value: 'chairman', label: 'Chairman Team' },
   { value: 'president', label: 'Team President' },
   { value: 'vice', label: 'Vice President' },
   { value: 'lead', label: 'Team Lead' },

@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
     font-synthesis: none;
   }
 
@@ -104,27 +104,27 @@
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl border border-black/15 bg-paper px-6 py-3 text-sm font-semibold text-black transition duration-300 hover:-translate-y-0.5 hover:border-red hover:text-red disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl border border-red/35 bg-black px-6 py-3 text-sm font-semibold text-paper transition duration-300 hover:-translate-y-0.5 hover:border-red hover:bg-maroon hover:text-paper disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-light {
-    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-paper px-6 py-3 text-sm font-semibold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-black hover:text-paper disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl border border-red/40 bg-maroon px-6 py-3 text-sm font-semibold text-paper transition duration-300 hover:-translate-y-0.5 hover:border-red hover:bg-red disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-ghost {
-    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl border border-paper/20 bg-black/30 px-6 py-3 text-sm font-semibold text-paper backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-red hover:bg-maroon/60 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl border border-red/25 bg-black/50 px-6 py-3 text-sm font-semibold text-paper backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-red hover:bg-maroon/70 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .field {
-    @apply w-full rounded-xl border border-black/15 bg-paper px-4 py-3 text-base text-black placeholder:text-black/35 transition duration-200 focus:border-red focus:outline-none focus:ring-4 focus:ring-red/10;
+    @apply w-full rounded-xl border border-red/25 bg-[#120909] px-4 py-3 text-base text-paper placeholder:text-paper/35 transition duration-200 focus:border-red focus:outline-none focus:ring-4 focus:ring-red/15;
   }
 
   .field-dark {
-    @apply w-full rounded-xl border border-paper/15 bg-black/40 px-4 py-3 text-base text-paper placeholder:text-paper/35 transition duration-200 focus:border-red focus:outline-none focus:ring-4 focus:ring-red/15;
+    @apply w-full rounded-xl border border-red/25 bg-black/60 px-4 py-3 text-base text-paper placeholder:text-paper/35 transition duration-200 focus:border-red focus:outline-none focus:ring-4 focus:ring-red/15;
   }
 
   .field-label {
-    @apply mb-2 block text-xs font-semibold text-black/70;
+    @apply mb-2 block text-xs font-semibold text-paper/70;
   }
 
   .field-label-dark {
@@ -136,11 +136,11 @@
   }
 
   .card-surface {
-    @apply rounded-2xl border border-black/10 bg-paper text-black shadow-card;
+    @apply rounded-2xl border border-red/20 bg-[#120909] text-paper shadow-card;
   }
 
   .badge-pill {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] px-3 py-1 text-[11px] font-medium text-black/70;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-red/25 bg-maroon/40 px-3 py-1 text-[11px] font-medium text-paper/80;
   }
 
   .text-gradient {
@@ -173,21 +173,21 @@
   }
 
   .bg-dots {
-    background-image: radial-gradient(rgba(10, 10, 10, 0.16) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(184, 40, 40, 0.22) 1px, transparent 1px);
     background-size: 22px 22px;
   }
 
   .bg-grid-soft {
     background-image:
-      linear-gradient(to right, rgba(10, 10, 10, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(10, 10, 10, 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgba(184, 40, 40, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(184, 40, 40, 0.08) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
   .red-grid {
     background-image:
-      linear-gradient(to right, rgba(249, 249, 247, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(249, 249, 247, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgba(184, 40, 40, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(184, 40, 40, 0.09) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
@@ -196,7 +196,7 @@
   }
 
   .hairline {
-    @apply border-black/10;
+    @apply border-red/20;
   }
 }
 

@@ -37,7 +37,7 @@ export const createDefaultContent = (): SiteContent => ({
     eyebrow: 'Team Members',
     title: 'The Minds Behind Spectrum',
     description:
-      'Meet the leadership behind Spectrum — the president, vice president, and team leads who keep every team moving.',
+      'Meet the leadership behind Spectrum — the chairman, president, and team leads who keep every team moving.',
   },
   cta: {
     eyebrow: 'Take the First Step',
@@ -90,18 +90,18 @@ export const createDefaultContent = (): SiteContent => ({
       name: 'ZAID AL-NUSAIRAT',
       latinName: 'ZAID AL-NUSAIRAT',
       major: 'Software Engineering',
-      role: 'Team President & Logistics Team Leader & Relation Team Leader',
-      team: 'Logistics Team',
-      tier: 'president',
+      role: 'Chairman Team',
+      team: 'Chairman Team',
+      tier: 'chairman',
     },
     {
       id: 'member-ibrahim',
       name: 'IBRAHIM AL-KHARABSHEH',
       latinName: 'IBRAHIM AL-KHARABSHEH',
       major: 'Industrial Engineering',
-      role: 'Vice president & Logistics team member',
+      role: 'Team President',
       team: 'Logistics Team',
-      tier: 'vice',
+      tier: 'president',
     },
     {
       id: 'member-omar',

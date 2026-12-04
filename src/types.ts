@@ -6,7 +6,7 @@ export type GoalIcon =
   | 'graduation'
   | 'network'
 
-export type MemberTier = 'president' | 'vice' | 'lead' | 'member'
+export type MemberTier = 'chairman' | 'president' | 'vice' | 'lead' | 'member'
 
 export interface Goal {
   id: string

@@ -142,13 +142,13 @@ export function Home({ navigate, onGoals }: HomeProps) {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-paper py-16 text-black sm:py-20">
+      <section className="relative overflow-hidden border-t border-red/20 bg-[#120909] py-16 text-paper sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-32 top-0 h-80 w-80 rounded-full bg-red/[0.06] blur-[100px]" />
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red/30 to-transparent" />
+          <div className="absolute -right-32 top-0 h-80 w-80 rounded-full bg-red/[0.08] blur-[100px]" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red/40 to-transparent" />
         </div>
         <div className="shell relative">
-          <div className="grid divide-y divide-black/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="grid divide-y divide-red/15 md:grid-cols-3 md:divide-x md:divide-y-0">
             {[
               { label: hero.philosophy.ideaLabel, text: hero.philosophy.idea, Icon: Lightbulb },
               { label: hero.philosophy.offerLabel, text: hero.philosophy.offer, Icon: Layers },
@@ -167,15 +167,15 @@ export function Home({ navigate, onGoals }: HomeProps) {
                 className="group relative px-1 py-8 md:px-7 md:py-9 lg:px-9"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-red/20 bg-red/[0.07] text-red transition duration-300 group-hover:bg-red group-hover:text-paper">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-red/25 bg-red/10 text-red transition duration-300 group-hover:bg-red group-hover:text-paper">
                     <item.Icon className="h-5 w-5" strokeWidth={1.6} />
                   </span>
-                  <span className="text-[10px] tracking-[0.2em] text-black/30">/ {`0${index + 1}`}</span>
+                  <span className="text-[10px] tracking-[0.2em] text-red/50">/ {`0${index + 1}`}</span>
                 </div>
                 <h2 className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-red">
                   {item.label}
                 </h2>
-                <p className="mt-3 text-[15px] leading-8 text-black/65">{item.text}</p>
+                <p className="mt-3 text-[15px] leading-8 text-paper/70">{item.text}</p>
               </motion.article>
             ))}
           </div>
@@ -184,20 +184,20 @@ export function Home({ navigate, onGoals }: HomeProps) {
 
       <SpectrumWave />
 
-      <section id="goals" className="relative scroll-mt-28 overflow-hidden bg-paper py-20 text-black sm:py-24">
+      <section id="goals" className="relative scroll-mt-28 overflow-hidden border-t border-red/20 bg-[#140A0A] py-20 text-paper sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute left-[-10%] top-1/4 h-80 w-80 rounded-full bg-red/[0.05] blur-[110px]" />
-          <div className="absolute right-0 top-0 h-px w-full bg-gradient-to-l from-transparent via-black/10 to-transparent" />
+          <div className="absolute left-[-10%] top-1/4 h-80 w-80 rounded-full bg-red/[0.08] blur-[110px]" />
+          <div className="absolute right-0 top-0 h-px w-full bg-gradient-to-l from-transparent via-red/30 to-transparent" />
         </div>
 
         <div className="shell relative">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <Reveal className="max-w-2xl">
               <span className="eyebrow">{goalsSection.eyebrow}</span>
-              <h2 className="mt-5 font-display text-[clamp(2.2rem,4.2vw,3.6rem)] font-semibold leading-[1.12] tracking-[-0.045em] text-black">
+              <h2 className="mt-5 font-display text-[clamp(2.2rem,4.2vw,3.6rem)] font-semibold leading-[1.12] tracking-[-0.045em] text-paper">
                 {goalsSection.title}
               </h2>
-              <p className="mt-5 max-w-xl text-[15px] leading-8 text-black/58">
+              <p className="mt-5 max-w-xl text-[15px] leading-8 text-paper/65">
                 {goalsSection.description}
               </p>
             </Reveal>
@@ -227,7 +227,7 @@ export function Home({ navigate, onGoals }: HomeProps) {
                   ease: EASE,
                 }}
                 whileHover={reduced ? undefined : { y: -6 }}
-                className="group relative flex min-h-[270px] flex-col overflow-hidden rounded-2xl border border-paper/10 bg-black p-6 text-paper shadow-card sm:p-7"
+                className="group relative flex min-h-[270px] flex-col overflow-hidden rounded-2xl border border-red/20 bg-black p-6 text-paper shadow-card transition-colors duration-300 hover:border-red/60 sm:p-7"
               >
                 <div className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-red transition-transform duration-500 group-hover:scale-x-100" />
                 <div className="absolute -right-16 -top-20 h-48 w-48 rounded-full bg-red/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
@@ -279,8 +279,8 @@ export function Home({ navigate, onGoals }: HomeProps) {
             <div className="mt-8 flex items-center gap-1.5">
               <span className="h-1 w-12 rounded-full bg-red" />
               <span className="h-1 w-6 rounded-full bg-red-dark" />
-              <span className="h-1 w-3 rounded-full bg-paper/30" />
-              <span className="h-1 w-1.5 rounded-full bg-paper/20" />
+              <span className="h-1 w-3 rounded-full bg-red/45" />
+              <span className="h-1 w-1.5 rounded-full bg-red/25" />
             </div>
           </Reveal>
         </div>

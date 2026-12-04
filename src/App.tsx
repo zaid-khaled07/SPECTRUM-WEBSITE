@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
+import { BackToTop } from './components/BackToTop'
 import { Home } from './pages/Home'
 import { Team } from './pages/Team'
 import { QuestionBanks } from './pages/QuestionBanks'
@@ -71,6 +72,8 @@ export default function App() {
           <Footer navigate={navigate} onGoals={onGoals} />
         </motion.div>
       </AnimatePresence>
+
+      <BackToTop />
     </div>
   )
 }

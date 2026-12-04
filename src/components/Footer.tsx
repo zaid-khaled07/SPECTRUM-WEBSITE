@@ -109,14 +109,14 @@ export function Footer({ navigate, onGoals }: FooterProps) {
         <div className="mt-14 flex gap-1.5">
           <span className="h-1 w-16 rounded-full bg-red" />
           <span className="h-1 w-8 rounded-full bg-red-dark" />
-          <span className="h-1 w-5 rounded-full bg-paper/30" />
-          <span className="h-1 w-3 rounded-full bg-paper/15" />
+          <span className="h-1 w-5 rounded-full bg-maroon" />
+          <span className="h-1 w-3 rounded-full bg-red/30" />
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-paper/10 pt-6 text-[11px] text-paper/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-red/20 pt-6 text-[11px] text-paper/45 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex flex-wrap items-center gap-1.5">
             <span dir="ltr">© {year} Spectrum</span>
-            <span className="text-paper/20">—</span>
+            <span className="text-red/40">—</span>
             <span>All rights reserved.</span>
           </p>
           <p className="inline-flex items-center gap-2">
@@ -129,10 +129,21 @@ export function Footer({ navigate, onGoals }: FooterProps) {
       <p
         aria-hidden="true"
         dir="ltr"
-        className="pointer-events-none absolute inset-x-0 -bottom-[4vw] z-0 select-none whitespace-nowrap text-center text-[19vw] font-semibold uppercase leading-none tracking-[0.06em] text-paper/[0.035]"
+        className="pointer-events-none absolute inset-x-0 -bottom-[4vw] z-0 select-none whitespace-nowrap text-center text-[19vw] font-semibold uppercase leading-none tracking-[0.06em] text-red/[0.045]"
       >
         Spectrum
       </p>
+
+      <div className="relative z-10 border-t border-red/20 bg-black/95 py-6 text-center">
+        <div className="shell flex flex-col items-center justify-center gap-1">
+          <span className="text-[10px] font-medium uppercase tracking-[0.34em] text-paper/55">
+            POWERED BY
+          </span>
+          <span className="font-display text-xs font-bold uppercase tracking-[0.26em] text-red sm:text-sm">
+            ENGINEER ZAID
+          </span>
+        </div>
+      </div>
     </footer>
   )
 }

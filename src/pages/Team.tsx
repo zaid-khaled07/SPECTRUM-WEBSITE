@@ -30,12 +30,13 @@ const AVATAR_GRADIENTS = [
 ]
 
 const TEAM_DOTS: Record<string, string> = {
+  'Chairman Team': 'bg-red',
   'Logistics Team': 'bg-red',
   'Technical Team': 'bg-red',
   'Research Team': 'bg-red-dark',
   'Relations Team': 'bg-maroon',
   'Media Team': 'bg-red',
-  Meetings: 'bg-black',
+  Meetings: 'bg-red-dark',
 }
 
 export function Team({ navigate, onGoals }: TeamProps) {
@@ -43,6 +44,7 @@ export function Team({ navigate, onGoals }: TeamProps) {
   const { members, teamPage } = content
   const reduced = useReducedMotion()
 
+  const chairman = members.find((member) => member.tier === 'chairman')
   const president = members.find((member) => member.tier === 'president')
   const vice = members.filter((member) => member.tier === 'vice')
   const leads = members.filter((member) => member.tier === 'lead')
@@ -126,9 +128,9 @@ export function Team({ navigate, onGoals }: TeamProps) {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-paper py-16 text-black sm:py-20" aria-labelledby="org-heading">
+      <section className="relative overflow-hidden border-t border-red/20 bg-[#120909] py-16 text-paper sm:py-20" aria-labelledby="org-heading">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute right-[-10%] top-1/3 h-96 w-96 rounded-full bg-red/[0.05] blur-[120px]" />
+          <div className="absolute right-[-10%] top-1/3 h-96 w-96 rounded-full bg-red/[0.08] blur-[120px]" />
         </div>
 
         <div className="shell relative">
@@ -138,18 +140,28 @@ export function Team({ navigate, onGoals }: TeamProps) {
 
           {members.length === 0 ? (
             <Reveal>
-              <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-black/20 bg-paper p-10 text-center">
+              <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-red/30 bg-black p-10 text-center">
                 <Users className="mx-auto h-8 w-8 text-red" />
-                <p className="mt-4 text-lg font-semibold text-black">No members to show yet</p>
-                <p className="mt-2 text-sm text-black/50">Team information will appear here once it is available.</p>
+                <p className="mt-4 text-lg font-semibold text-paper">No members to show yet</p>
+                <p className="mt-2 text-sm text-paper/55">Team information will appear here once it is available.</p>
               </div>
             </Reveal>
           ) : (
             <div className="mx-auto max-w-6xl">
-              {president && (
+              {chairman && (
                 <Reveal>
-                  <PresidentCard member={president} number={memberNumber(president)} />
+                  <ChairmanCard member={chairman} number={memberNumber(chairman)} />
                 </Reveal>
+              )}
+
+              {president && (
+                <>
+                  {chairman && <Connector />}
+                  {chairman && <GroupLabel title="Team President" />}
+                  <Reveal>
+                    <PresidentCard member={president} number={memberNumber(president)} />
+                  </Reveal>
+                </>
               )}
 
               {vice.length > 0 && (
@@ -179,7 +191,7 @@ export function Team({ navigate, onGoals }: TeamProps) {
           )}
 
           <Reveal className="mt-16">
-            <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-6 overflow-hidden rounded-2xl border border-paper/10 bg-black px-6 py-9 text-center text-paper shadow-warm sm:flex-row sm:justify-between sm:text-left">
+            <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-6 overflow-hidden rounded-2xl border border-red/25 bg-black px-6 py-9 text-center text-paper shadow-warm sm:flex-row sm:justify-between sm:text-left">
               <div className="absolute inset-y-0 left-0 w-1 bg-red" />
               <div className="flex items-center gap-4">
                 <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-red/25 bg-red/10 text-red">
@@ -187,7 +199,7 @@ export function Team({ navigate, onGoals }: TeamProps) {
                 </span>
                 <div>
                   <p className="text-lg font-semibold tracking-[-0.02em] text-paper">Every member adds a different color</p>
-                  <p className="mt-1 text-xs leading-6 text-paper/45">
+                  <p className="mt-1 text-xs leading-6 text-paper/55">
                     Explore the goals that bring us together and shape our next step.
                   </p>
                 </div>
@@ -215,7 +227,7 @@ function Connector() {
         transition={{ duration: 0.7, ease: EASE }}
         className="relative h-14 w-px origin-top bg-gradient-to-b from-red/20 via-red to-red/20"
       >
-        <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-paper bg-red" />
+        <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-maroon bg-red" />
       </motion.div>
     </div>
   )
@@ -224,22 +236,22 @@ function Connector() {
 function GroupLabel({ title }: { title: string }) {
   return (
     <Reveal className="mb-8 flex items-center justify-center gap-4">
-      <span className="h-px w-10 bg-black/15 sm:w-16" />
-      <span className="inline-flex items-center rounded-full border border-black/10 bg-paper px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-red">
+      <span className="h-px w-10 bg-red/30 sm:w-16" />
+      <span className="inline-flex items-center rounded-full border border-red/30 bg-black px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-red">
         {title}
       </span>
-      <span className="h-px w-10 bg-black/15 sm:w-16" />
+      <span className="h-px w-10 bg-red/30 sm:w-16" />
     </Reveal>
   )
 }
 
-function PresidentCard({ member, number }: { member: Member; number: number }) {
+function ChairmanCard({ member, number }: { member: Member; number: number }) {
   const reduced = useReducedMotion()
   return (
     <motion.article
       whileHover={reduced ? undefined : { y: -4 }}
       transition={{ duration: reduced ? 0.01 : 0.35, ease: EASE }}
-      className="grain grain-light relative overflow-hidden rounded-[2rem] border border-red/25 bg-maroon p-6 text-paper shadow-warm sm:p-9"
+      className="grain grain-light relative overflow-hidden rounded-[2rem] border border-red/35 bg-maroon p-6 text-paper shadow-warm sm:p-9"
     >
       <SpectrumArcs className="pointer-events-none absolute -bottom-16 -left-10 h-64 w-96 text-red/15" />
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-red to-transparent" />
@@ -258,7 +270,72 @@ function PresidentCard({ member, number }: { member: Member; number: number }) {
         </div>
 
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-red/30 bg-black/20 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-red">
+          <span className="inline-flex items-center gap-2 rounded-full border border-red/30 bg-black/30 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-red">
+            Leadership
+          </span>
+          <h3 className="mt-3 text-2xl font-semibold uppercase tracking-[-0.035em] text-paper sm:text-[32px]">
+            {member.name}
+          </h3>
+          {member.latinName && member.latinName !== member.name && (
+            <p
+              className="mt-1 text-left text-[10px] uppercase tracking-[0.22em] text-paper/35"
+              dir="ltr"
+            >
+              {member.latinName}
+            </p>
+          )}
+          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-red">
+            {member.role}
+          </p>
+
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-red/20 bg-black/30 px-3 py-1.5 text-[10px] text-paper/70">
+              <GraduationCap className="h-3.5 w-3.5 text-red" strokeWidth={1.7} />
+              {member.major}
+            </span>
+          </div>
+        </div>
+
+        <div className="hidden flex-col items-end gap-3 md:flex">
+          <span className="text-[76px] font-light leading-none text-paper/[0.12]">{padNumber(number)}</span>
+          <span
+            className="text-[8px] uppercase tracking-[0.28em] text-paper/25"
+            dir="ltr"
+          >
+            Spectrum / Chairman
+          </span>
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
+function PresidentCard({ member, number }: { member: Member; number: number }) {
+  const reduced = useReducedMotion()
+  return (
+    <motion.article
+      whileHover={reduced ? undefined : { y: -4 }}
+      transition={{ duration: reduced ? 0.01 : 0.35, ease: EASE }}
+      className="grain grain-light relative overflow-hidden rounded-[2rem] border border-red/25 bg-black p-6 text-paper shadow-warm sm:p-9"
+    >
+      <SpectrumArcs className="pointer-events-none absolute -bottom-16 -left-10 h-64 w-96 text-red/15" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-red to-transparent" />
+
+      <div className="relative grid items-center gap-7 md:grid-cols-[auto_1fr_auto]">
+        <div className="relative">
+          <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-red/30 bg-gradient-to-br from-red via-red-dark to-black sm:h-28 sm:w-28">
+            <span className="text-2xl font-semibold text-paper sm:text-3xl">
+              {getInitials(member.latinName || member.name)}
+            </span>
+            <SpectrumArcs className="absolute -bottom-1 left-0 w-full text-paper/25" />
+          </div>
+          <span className="absolute -bottom-2 -left-2 inline-flex h-8 w-8 items-center justify-center rounded-full border-4 border-black bg-red text-paper">
+            <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
+          </span>
+        </div>
+
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-red/30 bg-maroon/40 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-red">
             Team President
             <span className="h-1 w-1 rounded-full bg-red/60" />
             Leadership
@@ -277,11 +354,11 @@ function PresidentCard({ member, number }: { member: Member; number: number }) {
           <p className="mt-3 text-sm leading-7 text-paper/70">{member.role}</p>
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-paper/10 bg-black/20 px-3 py-1.5 text-[10px] text-paper/60">
+            <span className="inline-flex items-center gap-2 rounded-full border border-red/20 bg-maroon/30 px-3 py-1.5 text-[10px] text-paper/65">
               <GraduationCap className="h-3.5 w-3.5 text-red" strokeWidth={1.7} />
               {member.major}
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-paper/10 bg-black/20 px-3 py-1.5 text-[10px] text-paper/60">
+            <span className="inline-flex items-center gap-2 rounded-full border border-red/20 bg-maroon/30 px-3 py-1.5 text-[10px] text-paper/65">
               <span className="h-1.5 w-1.5 rounded-full bg-red" />
               {member.team}
             </span>
@@ -360,38 +437,38 @@ function MemberCard({ member, number }: { member: Member; number: number }) {
     <motion.article
       whileHover={reduced ? undefined : { y: -6 }}
       transition={{ duration: reduced ? 0.01 : 0.35, ease: EASE }}
-      className="group relative h-full overflow-hidden rounded-2xl border border-black/10 bg-paper p-6 text-black shadow-card transition-colors duration-500 hover:border-red"
+      className="group relative h-full overflow-hidden rounded-2xl border border-red/20 bg-black p-6 text-paper shadow-card transition-colors duration-500 hover:border-red"
     >
-      <div className="absolute -right-12 -top-16 h-40 w-40 rounded-full bg-red/[0.07] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="absolute -right-12 -top-16 h-40 w-40 rounded-full bg-red/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
       <div className="relative flex items-start justify-between">
-        <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-red/20 bg-gradient-to-br">
+        <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-red/25 bg-gradient-to-br">
           <div className={`absolute inset-0 bg-gradient-to-br ${accent}`} />
           <span className="relative text-lg font-semibold text-paper">
             {getInitials(member.latinName || member.name)}
           </span>
           <SpectrumArcs className="absolute -bottom-1 left-0 w-full text-paper/30" />
         </div>
-        <span className="text-[11px] tracking-[0.16em] text-black/30">{padNumber(number)}</span>
+        <span className="text-[11px] tracking-[0.16em] text-paper/30">{padNumber(number)}</span>
       </div>
 
       <div className="relative mt-5">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-red">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-red/25 bg-maroon/40 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-red">
           <span className={`h-1 w-1 rounded-full ${TEAM_DOTS[member.team] ?? 'bg-red'}`} />
           {member.team}
         </span>
-        <h3 className="mt-3 text-xl font-semibold uppercase tracking-[-0.03em] text-black">{member.name}</h3>
+        <h3 className="mt-3 text-xl font-semibold uppercase tracking-[-0.03em] text-paper">{member.name}</h3>
         {member.latinName && member.latinName !== member.name && (
           <p
-            className="mt-1 text-left text-[9px] uppercase tracking-[0.18em] text-black/30"
+            className="mt-1 text-left text-[9px] uppercase tracking-[0.18em] text-paper/35"
             dir="ltr"
           >
             {member.latinName}
           </p>
         )}
-        <p className="mt-3 min-h-[3.5rem] text-[13px] leading-7 text-black/60">{member.role}</p>
+        <p className="mt-3 min-h-[3.5rem] text-[13px] leading-7 text-paper/60">{member.role}</p>
       </div>
 
-      <div className="relative mt-5 flex items-center gap-2 border-t border-black/10 pt-4 text-[10px] text-black/45">
+      <div className="relative mt-5 flex items-center gap-2 border-t border-red/20 pt-4 text-[10px] text-paper/50">
         <GraduationCap className="h-3.5 w-3.5 shrink-0 text-red" strokeWidth={1.7} />
         <span>{member.major}</span>
       </div>

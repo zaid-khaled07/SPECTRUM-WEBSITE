@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Eye, FileText } from 'lucide-react'
+import { ArrowRight, Download, Eye, FileText } from 'lucide-react'
 import { SpectrumArcs } from '../components/SpectrumArcs'
 import { Reveal } from '../components/Reveal'
 import { padNumber } from '../lib/arabic'
@@ -10,21 +11,41 @@ interface QuestionBanksProps {
   navigate: (route: Route) => void
 }
 
-const PDF_BANKS = [
-  { id: 'bank-calculus', title: 'Calculus 1', file: 'calculus1.pdf' },
-  { id: 'bank-physics', title: 'Physics 1', file: 'physics1.pdf' },
-  { id: 'bank-chemistry', title: 'Chemistry', file: 'chemistry.pdf' },
-  { id: 'bank-cpp', title: 'C++', file: 'cpp.pdf' },
-  { id: 'bank-digital-logic', title: 'Digital Logic', file: 'digital-logic.pdf' },
-  { id: 'bank-discrete-math', title: 'Discrete Math', file: 'discrete-math.pdf' },
-  { id: 'bank-electric-circuits', title: 'Electric Circuits', file: 'electric-circuits.pdf' },
-  { id: 'bank-java-oop', title: 'Java OOP', file: 'java-oop.pdf' },
-  { id: 'bank-java', title: 'Java', file: 'java.pdf' },
-  { id: 'bank-python', title: 'Python', file: 'python.pdf' },
+interface QuestionBankItem {
+  id: string
+  title: string
+  category: string
+  file: string
+  summary: string
+}
+
+const PDF_BANKS: QuestionBankItem[] = [
+  {
+    id: 'bank-cpp',
+    title: 'C++',
+    category: 'Programming',
+    file: 'cpp.pdf',
+    summary: 'Midterm (66 questions) and Final (90 questions) practice question bank.',
+  },
+  {
+    id: 'bank-electric-circuits-1',
+    title: 'Electric Circuits 1',
+    category: 'Electrical Engineering',
+    file: 'electric-circuits-1.pdf',
+    summary: '220 multiple-choice questions covering Electric Circuits 1.',
+  },
 ]
+
+const CATEGORIES = ['All', ...Array.from(new Set(PDF_BANKS.map((bank) => bank.category)))]
 
 export function QuestionBanks({ navigate }: QuestionBanksProps) {
   const reduced = useReducedMotion()
+  const [selectedCategory, setSelectedCategory] = useState('All')
+
+  const filteredBanks =
+    selectedCategory === 'All'
+      ? PDF_BANKS
+      : PDF_BANKS.filter((bank) => bank.category === selectedCategory)
 
   return (
     <>
@@ -119,12 +140,12 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
         </div>
       </section>
 
-      <section className="relative bg-paper pb-4 pt-14 text-black sm:pt-16">
+      <section className="relative border-t border-red/20 bg-[#120909] pb-4 pt-14 text-paper sm:pt-16">
         <div className="shell">
           <Reveal>
-            <p className="mx-auto max-w-4xl text-center text-[clamp(1.35rem,2.7vw,2.1rem)] font-medium leading-[1.45] tracking-[-0.025em] text-black">
+            <p className="mx-auto max-w-4xl text-center text-[clamp(1.35rem,2.7vw,2.1rem)] font-medium leading-[1.45] tracking-[-0.025em] text-paper">
               These question banks contain material for both{' '}
-              <mark className="rounded-sm bg-red/10 px-1.5 py-0.5 text-red underline decoration-red decoration-[3px] underline-offset-[6px] [box-decoration-break:clone]">
+              <mark className="rounded-sm bg-maroon px-2 py-0.5 text-paper underline decoration-red decoration-[3px] underline-offset-[6px] [box-decoration-break:clone]">
                 Midterm and Final exams.
               </mark>
             </p>
@@ -132,9 +153,9 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-paper pb-20 pt-8 text-black sm:pb-24 sm:pt-10" aria-labelledby="banks-heading">
+      <section className="relative overflow-hidden bg-[#120909] pb-20 pt-8 text-paper sm:pb-24 sm:pt-10" aria-labelledby="banks-heading">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute right-[-10%] top-1/3 h-96 w-96 rounded-full bg-red/[0.05] blur-[120px]" />
+          <div className="absolute right-[-10%] top-1/3 h-96 w-96 rounded-full bg-red/[0.08] blur-[120px]" />
         </div>
 
         <div className="shell relative">
@@ -142,13 +163,35 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
             Question bank PDFs
           </h2>
 
+          <div className="mb-8 flex flex-wrap items-center justify-center gap-2.5" role="tablist" aria-label="Question bank categories">
+            {CATEGORIES.map((category) => {
+              const active = selectedCategory === category
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`rounded-full border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition duration-300 ${
+                    active
+                      ? 'border-red bg-red text-paper shadow-[0_12px_30px_-16px_rgba(184,40,40,0.9)]'
+                      : 'border-red/25 bg-black text-paper/65 hover:border-red hover:bg-maroon/60 hover:text-paper'
+                  }`}
+                >
+                  {category}
+                </button>
+              )
+            })}
+          </div>
+
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {PDF_BANKS.map((bank, index) => (
+            {filteredBanks.map((bank, index) => (
               <Reveal key={bank.id} delay={(index % 3) * 0.06}>
                 <motion.article
                   whileHover={reduced ? undefined : { y: -6 }}
                   transition={{ duration: reduced ? 0.01 : 0.35, ease: EASE }}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-paper/10 bg-black p-6 text-paper shadow-card sm:p-7"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-red/20 bg-black p-6 text-paper shadow-card transition-colors duration-300 hover:border-red/60 sm:p-7"
                 >
                   <div className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-red transition-transform duration-500 group-hover:scale-x-100" />
                   <div className="absolute -right-12 -top-16 h-44 w-44 rounded-full bg-red/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
@@ -157,30 +200,29 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
                     <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-red/25 bg-red/10 text-red transition-colors duration-300 group-hover:bg-red group-hover:text-paper">
                       <FileText className="h-5 w-5" strokeWidth={1.6} />
                     </span>
-                    <span className="text-[11px] tracking-[0.18em] text-paper/25">{padNumber(index + 1)}</span>
+                    <span className="text-[11px] tracking-[0.18em] text-paper/30">{padNumber(index + 1)}</span>
                   </div>
 
                   <div className="relative mt-6 flex-1">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-red/25 bg-red/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-red">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-red/25 bg-maroon/40 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-red">
                       <span className="h-1 w-1 rounded-full bg-red" />
-                      PDF Document
+                      {bank.category}
                     </span>
                     <h3 className="mt-3 text-xl font-semibold tracking-[-0.03em] text-paper sm:text-[22px]">
                       {bank.title}
                     </h3>
                     <p
-                      className="mt-1 text-left text-[11px] tracking-[0.08em] text-paper/30"
+                      className="mt-1 text-left text-[11px] tracking-[0.08em] text-paper/35"
                       dir="ltr"
                     >
                       {bank.file}
                     </p>
-                    <p className="mt-3 text-[13px] leading-7 text-paper/55">
-                      Open this question bank in a new tab to review it directly in
-                      your browser.
+                    <p className="mt-3 text-[13px] leading-7 text-paper/60">
+                      {bank.summary}
                     </p>
                   </div>
 
-                  <div className="relative mt-6 border-t border-paper/10 pt-5">
+                  <div className="relative mt-6 flex flex-wrap items-center gap-2.5 border-t border-red/20 pt-5">
                     <a
                       href={`./${bank.file}`}
                       target="_blank"
@@ -191,6 +233,15 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
                       <Eye className="h-4 w-4" strokeWidth={1.7} />
                       View PDF
                     </a>
+                    <a
+                      href={`./${bank.file}`}
+                      download={bank.file}
+                      className="btn-ghost !min-h-10 !border-red/30 !bg-[#1A0B0B] !px-4 !py-2 !text-[12px] hover:!bg-maroon"
+                      aria-label={`Download ${bank.title} (${bank.file})`}
+                    >
+                      <Download className="h-4 w-4 text-red" strokeWidth={1.7} />
+                      Download
+                    </a>
                   </div>
                 </motion.article>
               </Reveal>
@@ -198,14 +249,14 @@ export function QuestionBanks({ navigate }: QuestionBanksProps) {
           </div>
 
           <Reveal className="mt-10">
-            <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-paper/10 bg-maroon px-6 py-6 text-center text-paper shadow-warm sm:flex-row sm:justify-between sm:text-left">
+            <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-red/25 bg-maroon px-6 py-6 text-center text-paper shadow-warm sm:flex-row sm:justify-between sm:text-left">
               <div className="flex items-center gap-4">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red/30 bg-red/10 text-red">
                   <FileText className="h-5 w-5" strokeWidth={1.6} />
                 </span>
                 <div>
                   <p className="font-semibold tracking-[-0.02em] text-paper">More resources are on the way</p>
-                  <p className="mt-1 text-xs leading-6 text-paper/45">
+                  <p className="mt-1 text-xs leading-6 text-paper/55">
                     New banks will be added here as the team prepares them.
                   </p>
                 </div>
